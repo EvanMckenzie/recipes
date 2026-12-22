@@ -1,0 +1,58 @@
+{{ define "main" }}
+  {{ $slug := .Params.recipe_slug }}
+  {{ $recipe := index site.Data.recipes $slug }}
+
+  <article>
+    <h1>{{ with $recipe.metadata.title }}{{ . }}{{ else }}{{ $slug }}{{ end }}</h1>
+
+    {{ with $recipe.metadata }}
+      <p class="meta">
+        {{ with .servings }}<strong>Servings:</strong> {{ . }}{{ end }}
+        {{ if and .servings .time }} · {{ end }}
+        {{ with .time }}<strong>Time:</strong> {{ . }}{{ end }}
+      </p>
+    {{ end }}
+
+    <div class="recipe-layout">
+      <aside class="panel">
+        <h2>Ingredients</h2>
+        <ul class="clean">
+          {{ range $recipe.ingredients }}
+            <li>
+              <strong>{{ .name }}</strong>
+              {{ with .quantity }}<span>— {{ . }}</span>{{ end }}
+              {{ with .units }}<span>{{ . }}</span>{{ end }}
+              {{ with .note }}<small>({{ . }})</small>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </aside>
+
+      <section class="panel">
+        <h2>Instructions</h2>
+        {{ range $recipe.sections }}
+          {{ with .name }}<h3>{{ . }}</h3>{{ end }}
+          <ol class="steps">
+            {{ range .steps }}
+              <li>
+                {{ $stepText := "" }}
+                {{ range . }}
+                  {{ if eq .type "text" }}
+                    {{ $stepText = printf "%s%s" $stepText .value }}
+                  {{ else if eq .type "ingredient" }}
+                    {{ $stepText = printf "%s<strong>%s</strong>" $stepText .name }}
+                  {{ else if eq .type "cookware" }}
+                    {{ $stepText = printf "%s<em>%s</em>" $stepText .name }}
+                  {{ else if eq .type "timer" }}
+                    {{ $stepText = printf "%s[%s %s]" $stepText .quantity .units }}
+                  {{ end }}
+                {{ end }}
+                {{ $stepText | safeHTML }}
+              </li>
+            {{ end }}
+          </ol>
+        {{ end }}
+      </section>
+    </div>
+  </article>
+{{ end }}

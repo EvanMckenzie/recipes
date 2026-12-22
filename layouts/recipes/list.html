@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <h1>Recipes</h1>
+  <ul class="recipe-grid">
+    {{ range .Pages.ByTitle }}
+      {{ $recipe := index site.Data.recipes .Params.recipe_slug }}
+      <li class="recipe-card">
+        <a href="{{ .RelPermalink }}">
+          {{ with $recipe.metadata.title }}{{ . }}{{ else }}{{ .Title }}{{ end }}
+        </a>
+        {{ with $recipe.metadata.time }}
+          <div class="meta">{{ . }}</div>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}
