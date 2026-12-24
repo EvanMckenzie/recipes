@@ -3,9 +3,9 @@
 /resources/_gen/
 .hugo_build.lock
 
-# Generated recipe artifacts (if your GitHub Action runs scripts/build-recipes.sh)
-/data/recipes/*.json
-/content/recipes/*.md
+# Generated recipe artifacts
+/data/recipes/*
+/content/recipes/*
 
 # Editor / IDE directories
 .vscode/

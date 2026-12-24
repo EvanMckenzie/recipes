@@ -4,7 +4,7 @@ set -euo pipefail
 mkdir -p data/recipes content/recipes
 
 while IFS= read -r -d '' file; do
-  # Strip leading "cook-recipes/" and trailing ".cook"
+  # Strip leading directory and trailing ".cook"
   rel="${file#cooklang-recipes/}"
   rel="${rel%.cook}"
 
