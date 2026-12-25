@@ -3,9 +3,9 @@
   {{ $recipe := index site.Data.recipes $slug }}
 
   <article>
-    <h1>{{ with $recipe.metadata.title }}{{ . }}{{ else }}{{ $slug }}{{ end }}</h1>
+    <h1>{{ with $recipe.metadata.map.title }}{{ . }}{{ else }}{{ $slug }}{{ end }}</h1>
 
-    {{ with $recipe.metadata }}
+    {{ with $recipe.metadata.map }}
       <p class="meta">
         {{ with .servings }}<strong>Servings:</strong> {{ . }}{{ end }}
         {{ if and .servings .time }} · {{ end }}
@@ -20,8 +20,10 @@
           {{ range $recipe.ingredients }}
             <li>
               <strong>{{ .name }}</strong>
-              {{ with .quantity }}<span>— {{ . }}</span>{{ end }}
-              {{ with .units }}<span>{{ . }}</span>{{ end }}
+              {{ with .quantity }}
+                <span>: {{ if reflect.IsMap .value.value }}{{ .value.value.value}}{{ else }}{{ .value }}{{ end }}</span>
+                {{ if .unit }}<span>{{ .unit }}</span>{{ end }}
+              {{ end }}
               {{ with .note }}<small>({{ . }})</small>{{ end }}
             </li>
           {{ end }}

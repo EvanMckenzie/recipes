@@ -5,9 +5,9 @@
       {{ $recipe := index site.Data.recipes .Params.recipe_slug }}
       <li class="recipe-card">
         <a href="{{ .RelPermalink }}">
-          {{ with $recipe.metadata.title }}{{ . }}{{ else }}{{ .Title }}{{ end }}
+          {{ with $recipe.metadata.map.title }}{{ . }}{{ else }}{{ .Title }}{{ end }}
         </a>
-        {{ with $recipe.metadata.time }}
+        {{ with $recipe.metadata.map.time }}
           <div class="meta">{{ . }}</div>
         {{ end }}
       </li>
