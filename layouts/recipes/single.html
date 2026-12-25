@@ -33,26 +33,34 @@
       <section class="panel">
         <h2>Instructions</h2>
         {{ range $recipe.sections }}
-          {{ with .name }}<h3>{{ . }}</h3>{{ end }}
-          <ol class="steps">
-            {{ range .steps }}
-              <li>
-                {{ $stepText := "" }}
-                {{ range . }}
-                  {{ if eq .type "text" }}
-                    {{ $stepText = printf "%s%s" $stepText .value }}
-                  {{ else if eq .type "ingredient" }}
-                    {{ $stepText = printf "%s<strong>%s</strong>" $stepText .name }}
-                  {{ else if eq .type "cookware" }}
-                    {{ $stepText = printf "%s<em>%s</em>" $stepText .name }}
-                  {{ else if eq .type "timer" }}
-                    {{ $stepText = printf "%s[%s %s]" $stepText .quantity .units }}
-                  {{ end }}
+            {{ with .name }}<h3>{{ . }}</h3>{{ end }}
+            <ol class="steps">
+                {{ range .content }}
+                    {{ if and (eq .type "step") .value .value.items }}
+                    <li>
+                    {{ $stepText := "" }}
+                    {{ range .value.items }}
+                        {{ if eq .type "text" }}
+                            {{ $stepText = printf "%s%s" $stepText .value }}
+                        {{ else if eq .type "ingredient" }}
+                            {{ with index $recipe.ingredients (int .index) }} 
+                                {{ $stepText = printf "%s<strong>%s</strong>" $stepText .name }}
+                            {{ end }}
+                        {{ else if eq .type "cookware" }}
+                            {{ with index $recipe.cookware (int .index) }}
+                                {{ $stepText = printf "%s<strong>%s</strong>" $stepText .name }}
+                            {{ end }}
+                        {{ else if eq .type "timer" }}
+                            {{ with index $recipe.timers (int .index) }}
+                                {{ $stepText = printf "%s<strong>%v %s</strong>" $stepText .quantity.value.value.value .quantity.unit }}
+                            {{ end }}
+                        {{ end }}
+                    {{ end }}
+                    {{ $stepText | safeHTML }}
+                    </li>
                 {{ end }}
-                {{ $stepText | safeHTML }}
-              </li>
             {{ end }}
-          </ol>
+            </ol>
         {{ end }}
       </section>
     </div>
